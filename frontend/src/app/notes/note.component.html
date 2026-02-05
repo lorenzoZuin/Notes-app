@@ -1,0 +1,45 @@
+
+<div class="note-card" [class.is-editing]="state !== 'view'">
+  
+  <div class="note-header">
+    <input 
+      [disabled]="state === 'view'" 
+      class="title-input" 
+      [(ngModel)]="note.title" 
+      placeholder="Untitled Note"
+      aria-label="Note Title">
+  </div>
+
+  <div class="categories-container" *ngIf="note.categories?.length || state !== 'view'">
+    <p-chip 
+      *ngFor="let category of note.categories" 
+      [label]="category.name" 
+      [removable]="state === 'editing'" 
+      (onRemove)="categoryRemoved(category)" 
+      styleClass="custom-chip">
+    </p-chip>
+    
+    <div *ngIf="state !== 'view'" class="add-category-wrapper">
+      <i class="pi pi-tag tag-icon"></i>
+      <input 
+        type="text" 
+        [(ngModel)]="newCategory" 
+        (keydown.enter)="addCategory()" 
+        placeholder="Add tag..." 
+        class="category-input"/>
+    </div>
+  </div>
+
+  <div class="note-body">
+    <textarea 
+      pTextarea 
+      [disabled]="state === 'view'" 
+      class="content-textarea" 
+      [(ngModel)]="note.content" 
+      placeholder="Type something..." 
+      [autoResize]="true" 
+      rows="4">
+    </textarea>
+  </div>
+
+</div>

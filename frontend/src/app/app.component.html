@@ -1,0 +1,90 @@
+
+<div class="app-container">
+  <router-outlet />
+  
+  <header class="app-header">
+    <div class="logo-container">
+      <i class="pi pi-pen-to-square logo-icon"></i>
+      <h1 class="app-title">Notes App</h1>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <h2 class="section-title">My Notes</h2>
+      
+      <div class="controls-container">
+        <div *ngIf="!creatingNote" class="controls">
+          <p-multiselect 
+            [options]="categories" 
+            [(ngModel)]="selectedCategories" 
+            placeholder="Select Categories" 
+            styleClass="category-select" 
+            [showClear]="true">
+          </p-multiselect>
+          <div class="button-group">
+            <p-button label="Filter" icon="pi pi-filter" (onClick)="filterNotes()" severity="secondary" outlined="true"></p-button>
+            <p-button label="New Note" icon="pi pi-plus" (onClick)="showNewNote()"></p-button>
+          </div>
+        </div>
+        
+        <div *ngIf="creatingNote" class="controls editing-controls">
+          <p-button label="Save Note" icon="pi pi-save" (onClick)="saveNewNote()"></p-button>
+          <p-button label="Cancel" icon="pi pi-times" severity="danger" outlined="true" (onClick)="hideNewNote()"></p-button>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="creatingNote" class="creation-area">
+      <app-note-card [new]="true" (noteCreated)="$event"></app-note-card>
+    </div>
+    
+    <div class="notes-grid" *ngIf="notesShown.length > 0; else noNotes">
+      <div *ngFor="let note of notesShown; let i = index" class="note-wrapper"
+          (mouseenter)="hoveredNoteIndex = i"
+          (mouseleave)="hoveredNoteIndex = null">
+
+        <app-note-card [noteInput]="note" class="note-card-instance"></app-note-card>
+
+        <div class="note-actions-overlay"
+          [ngClass]="{ 'visible': hoveredNoteIndex === i }"
+          *ngIf="note.state === 'view'">
+          <p-button icon="pi pi-pencil" [rounded]="true" text="true" severity="info" (onClick)="editNote()" pTooltip="Edit"></p-button>
+          <p-button icon="pi pi-folder-open" [rounded]="true" text="true" severity="warn" (onClick)="archiveNote()" pTooltip="Archive"></p-button>
+          <p-button icon="pi pi-trash" [rounded]="true" text="true" severity="danger" (onClick)="deleteNote()" pTooltip="Delete"></p-button>
+        </div>
+
+        <div *ngIf="note.state === 'editing'" class="save-action">
+          <p-button icon="pi pi-save" label="Save Changes" (onClick)="saveEditedNote()"></p-button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noNotes>
+      <div *ngIf="!creatingNote" class="empty-state">
+        <i class="pi pi-inbox empty-icon"></i>
+        <p>No notes found. Create your first note!</p>
+      </div>
+    </ng-template>
+
+    <div class="archived-section">
+      <div class="section-header">
+        <h2 class="section-title">Archived Notes</h2>
+        <p-selectbutton [options]="showArchiveOptions" [(ngModel)]="showArchived" aria-labelledby="basic"></p-selectbutton>
+      </div>
+
+      <div *ngIf="showArchived" class="notes-grid archived-grid">
+        <div *ngFor="let noteArhived of notesArchived; let j = index" class="note-wrapper archived"
+            (mouseenter)="hoveredArchivedNoteIndex = j"
+            (mouseleave)="hoveredArchivedNoteIndex = null">
+
+          <app-note-card [noteInput]="noteArhived" class="note-card-instance"></app-note-card>
+
+          <div class="note-actions-overlay" [ngClass]="{ 'visible': hoveredArchivedNoteIndex === j }">
+            <p-button icon="pi pi-refresh" label="Unarchive" severity="warn" (onClick)="unarchiveNote()"></p-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

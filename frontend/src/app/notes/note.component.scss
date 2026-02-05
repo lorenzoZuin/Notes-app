@@ -1,0 +1,166 @@
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.note-card {
+  background-color: #0e0e0e;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 200px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  position: relative;
+  
+  &.is-editing {
+    border-color: #14a18a;
+    box-shadow: 0 0 0 1px #14a18a, 0 8px 16px rgba(0,0,0,0.2);
+    background-color: #111;
+  }
+}
+
+
+.note-header {
+  margin-bottom: 0.75rem;
+}
+
+.title-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  outline: none;
+  padding: 0;
+  font-family: inherit;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.25rem;
+  transition: border-color 0.2s;
+  
+  &::placeholder {
+    color: #444;
+  }
+  
+  &:focus {
+     border-bottom-color: #14a18a;
+  }
+  
+  &:disabled {
+    opacity: 1;
+    color: #fff;
+    cursor: default;
+  }
+}
+
+.categories-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+/* Override PrimeNG Chip styles via deep selector */
+::ng-deep .custom-chip {
+  background: #222 !important;
+  color: #bbb !important;
+  font-size: 0.75rem !important;
+  border: 1px solid #333;
+  height: 1.75rem;
+  
+  .p-chip-text {
+     margin-top: 0;
+     margin-bottom: 0;
+     line-height: 1;
+  }
+  
+  .p-chip-remove-icon {
+     font-size: 0.75rem;
+     color: #666;
+     &:hover {
+        color: #fff;
+     }
+  }
+}
+
+.add-category-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: transparent;
+  padding: 0 0.5rem;
+  border-radius: 12px;
+  border: 1px dashed #444;
+  height: 1.75rem;
+  transition: border-color 0.2s;
+  
+  &:hover, &:focus-within {
+     border-color: #14a18a;
+     background: #111;
+  }
+}
+
+.tag-icon {
+    font-size: 0.7rem;
+    color: #14a18a;
+}
+
+.category-input {
+  background: transparent;
+  border: none;
+  color: #ddd;
+  font-size: 0.75rem;
+  outline: none;
+  width: 80px;
+  
+  &::placeholder {
+    color: #555;
+  }
+}
+
+.note-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-textarea {
+  width: 100%;
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: #ccc;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  padding: 0;
+  min-height: 100px;
+  
+  &:disabled {
+    opacity: 1;
+    color: #ccc;
+    cursor: default;
+  }
+  
+  &::placeholder {
+      color: #333;
+  }
+}
+
+
+
+
+
+
+.header {
+  margin: 0 0 0.5rem 0;
+}
